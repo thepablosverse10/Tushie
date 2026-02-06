@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Answer It 🍅</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff8f5;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 25px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px; /* ~4 lines */
+      padding: 10px;
+      font-size: 14px;
+    }
+    button {
+      display: block;
+      margin: 40px auto;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Answer Honestly 😉</h1>
+
+<form id="qaForm">
+
+  <div class="question">
+    <p>1. Be honest... how often do you think about me?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>2. If I was sitting right next to you right now, what would you do first?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>3. What's something you'd never admit... unless I asked you?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>4. When was the last time I crossed your mind today?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>5. Do you smile at your phone when my name pops up?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>6. What's the most distracting thing about me to you?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>7. If I stole a kiss, would you stop me… or kiss me back?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>8. What's the one thing you want to say to me… but haven't yet?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>9. Do you think about me more at night or in the morning?</p>
+    <textarea></textarea>
+  </div>
+
+  <div class="question">
+    <p>10. If I whispered something right now, do you think you'd blush?</p>
+    <textarea></textarea>
+  </div>
+
+</form>
+
+<button onclick="sendEmail()">Send answers 💌</button>
+
+<script>
+function sendEmail() {
+  const textareas = document.querySelectorAll("textarea");
+  let body = "My answers:\n\n";
+
+  textareas.forEach((ta, i) => {
+    const question = ta.parentElement.querySelector("p").innerText;
+    body += question + "\n";
+    body += ta.value + "\n\n";
+  });
+
+  const email = "kunjan21098@gmail.com"; // <-- put YOUR email here
+  const subject = "Just answering your questions 😉";
+
+  window.location.href =
+    "mailto:" + email +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+}
+</script>
+
+</body>
+</html>
